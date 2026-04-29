@@ -3,6 +3,9 @@
 #  ScanDisk — Installer / Runner
 #  Usage: curl -fsSL https://raw.githubusercontent.com/omenstudio-apps/scandisk/main/install.sh | bash
 
+if [ ! -t 0 ]; then
+  exec bash <(curl -fsSL https://raw.githubusercontent.com/omenstudio-apps/scandisk/main/install.sh) </dev/tty
+fi
 
 reset=$'\033[0m'
 bold=$'\033[1m'
@@ -31,7 +34,7 @@ echo "  ${pink}1.${reset} Run scan now ${dim}(no install)${reset}"
 echo "  ${pink}2.${reset} Install ScanDisk ${dim}(run anytime with: scandisk)${reset}"
 echo ""
 printf "  ${cyan}Choose an option:${reset} "
-read -r choice
+read -r choice </dev/tty
 
 echo ""
 
